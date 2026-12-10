@@ -37,7 +37,7 @@ export default function SetHeader({ activeSet, sets, onRename, onSelectSet, onNe
         className="font-semibold flex-1 max-w-48"
       />
       {sets.length > 1 && (
-        <Select value={activeSet.id} onValueChange={onSelectSet}>
+        <Select value={activeSet.id} onValueChange={(v) => v && onSelectSet(v)}>
           <SelectTrigger className="w-40">
             <SelectValue />
           </SelectTrigger>
