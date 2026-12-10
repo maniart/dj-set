@@ -14,7 +14,7 @@ interface AIPanelProps {
 }
 
 export default function AIPanel({ tracks, isAnalyzing, onAnalyzingChange }: AIPanelProps) {
-  const { messages, append, setMessages, status } = useChat({
+  const { messages, sendMessage, setMessages, status } = useChat({
     transport: new DefaultChatTransport({ api: '/api/analyze' }),
   })
 
@@ -27,7 +27,7 @@ export default function AIPanel({ tracks, isAnalyzing, onAnalyzingChange }: AIPa
   useEffect(() => {
     if (!isAnalyzing) return
     setMessages([])
-    append({ role: 'user', content: buildUserPrompt(tracks) })
+    sendMessage({ text: buildUserPrompt(tracks) })
   }, [isAnalyzing]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const lastAssistantMessage = messages.filter((m) => m.role === 'assistant').at(-1)
@@ -35,7 +35,7 @@ export default function AIPanel({ tracks, isAnalyzing, onAnalyzingChange }: AIPa
     lastAssistantMessage?.parts
       ?.filter((p): p is { type: 'text'; text: string } => p.type === 'text')
       ?.map((p) => p.text)
-      ?.join('') ?? lastAssistantMessage?.content ?? ''
+      ?.join('') ?? ''
 
   return (
     <div className="flex flex-col h-full">
