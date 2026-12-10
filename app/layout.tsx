@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`dark ${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className={`min-h-full flex flex-col ${GeistSans.className}`}>
+      <body className={`bg-background text-foreground antialiased ${GeistSans.className}`}>
         {children}
       </body>
     </html>
